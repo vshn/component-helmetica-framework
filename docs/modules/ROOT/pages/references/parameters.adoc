@@ -10,6 +10,23 @@ default:: `syn-helmetica-framework`
 
 The namespace in which to deploy this component.
 
+== `controller_versions`
+
+[horizontal]
+type:: object
+default:: `{}`
+
+Map of controller name to git ref. When not empty, the component re-vendors
+all controllers at build time. It uses alembic's vendoring script.
+
+The image tag follows the ref. Pin `images.<name>.tag` if the tag differs from
+the branch name.
+
+[source,yaml]
+----
+controller_versions:
+  ampulla: my-branch
+----
 
 == Example
 

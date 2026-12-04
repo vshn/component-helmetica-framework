@@ -7,6 +7,8 @@ parameters:
     jsonnetfile_parameters:
       alembic_version: v0.1.2
 
+    controller_versions: {}
+
     images: {}
 
     chrysopoeia:

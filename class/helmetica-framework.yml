@@ -3,6 +3,18 @@ parameters:
 
     compile:
       - input_paths:
+          - ${_base_directory}/component/controller-versions.jsonnet
+        input_type: jsonnet
+        output_path: ${_base_directory}/.work/controller-versions
+        output_type: json
+      - input_type: external
+        input_paths:
+          - ${_base_directory}/hack/vendor-controllers.sh
+        args:
+          - ${_base_directory}
+          - ${_base_directory}/.work/controller-versions/controller-versions.json
+        output_path: .
+      - input_paths:
           - ${_base_directory}/component/app.jsonnet
         input_type: jsonnet
         output_path: .
