@@ -8,6 +8,7 @@
       "slug": "helmetica-framework",
       "parameter_key": "helmetica_framework",
       "test_cases": "defaults openshift talos",
+      "test_cases": "defaults openshift talos pinned_controller",
       "add_lib": "n",
       "add_pp": "n",
       "add_golden": "y",

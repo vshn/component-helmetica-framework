@@ -49,4 +49,4 @@ KUBENT_ARGS     ?= -c=false --helm3=false -e
 KUBENT_IMAGE    ?= ghcr.io/doitintl/kube-no-trouble:latest
 KUBENT_DOCKER   ?= $(DOCKER_CMD) $(DOCKER_ARGS) $(root_volume) --entrypoint=/app/kubent $(KUBENT_IMAGE)
 
-test_instances = tests/defaults.yml tests/openshift.yml tests/talos.yml
+test_instances = tests/defaults.yml tests/openshift.yml tests/talos.yml tests/pinned_controller.yml tests/services.yml
