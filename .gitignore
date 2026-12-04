@@ -1,5 +1,6 @@
 # Commodore
 /.cache
+/.work
 /dependencies
 /helmcharts
 /manifests
@@ -7,6 +8,10 @@
 /jsonnetfile.lock.json
 /crds
 /compiled
+
+# Python
+__pycache__/
+*.pyc
 
 # Antora
 /_archive

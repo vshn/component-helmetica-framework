@@ -1,9 +1,0 @@
-parameters:
-  helmetica_framework:
-    monitoring_stack:
-      enabled: true
-      platform: kind
-    libra:
-      bucket:
-        bucketClassName: garage
-        bucketAccessClassName: garage

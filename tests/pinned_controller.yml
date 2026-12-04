@@ -1,0 +1,4 @@
+parameters:
+  helmetica_framework:
+    controller_versions:
+      ampulla: v0.0.1

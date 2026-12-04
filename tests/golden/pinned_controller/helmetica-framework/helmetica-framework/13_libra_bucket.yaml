@@ -4,7 +4,7 @@ metadata:
   name: libra-billing
   namespace: syn-helmetica-framework
 spec:
-  bucketClassName: garage
+  bucketClassName: ''
   protocols:
     - S3
 ---
@@ -14,7 +14,7 @@ metadata:
   name: libra-billing
   namespace: syn-helmetica-framework
 spec:
-  bucketAccessClassName: garage
+  bucketAccessClassName: ''
   bucketClaims:
     - accessModes:
         objectData: ReadWrite
