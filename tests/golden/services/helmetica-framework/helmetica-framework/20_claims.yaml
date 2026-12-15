@@ -1,5 +1,5 @@
 apiVersion: v26.mariadb-crds.helmetica-bundles.io/bundle
-kind: MariaDBOperatorCRD
+kind: InfraMariaDBOperatorCRD
 metadata:
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
@@ -16,7 +16,7 @@ spec:
   version: 26.6.0
 ---
 apiVersion: v26.mariadb-operator.helmetica-bundles.io/bundle
-kind: MariaDBOperator
+kind: InfraMariaDBOperator
 metadata:
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
