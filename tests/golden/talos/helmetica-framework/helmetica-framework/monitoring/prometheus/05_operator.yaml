@@ -178,7 +178,7 @@ spec:
       containers:
         - args:
             - --kubelet-service=kube-system/kubelet
-            - --prometheus-config-reloader=quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2
+            - --prometheus-config-reloader=quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0
             - --kubelet-endpoints=true
             - --kubelet-endpointslice=true
             - --prometheus-instance-namespaces=syn-helmetica-framework-monitoring
