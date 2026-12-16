@@ -288,6 +288,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
+      app.kubernetes.io/name: ampulla
       control-plane: controller-manager
   template:
     metadata:
@@ -305,7 +306,7 @@ spec:
             - --metrics-cert-path=/tmp/k8s-metrics-server/metrics-certs
             - --default-bucket-class=cloudscale-rma
             - --default-bucket-access-class=cloudscale-rma
-          image: ghcr.io/helmetica-framework/ampulla:v0.2.0
+          image: ghcr.io/helmetica-framework/ampulla:v0.2.1
           livenessProbe:
             httpGet:
               path: /healthz
@@ -418,4 +419,5 @@ spec:
         serverName: ampulla-controller-manager-metrics-service.syn-helmetica-framework.svc
   selector:
     matchLabels:
+      app.kubernetes.io/name: ampulla
       control-plane: controller-manager

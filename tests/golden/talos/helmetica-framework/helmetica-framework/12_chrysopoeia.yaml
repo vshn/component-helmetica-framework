@@ -468,6 +468,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
+      app.kubernetes.io/name: chrysopoeia
       control-plane: controller-manager
   template:
     metadata:
@@ -492,7 +493,7 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.namespace
-          image: ghcr.io/helmetica-framework/chrysopoeia:v0.5.0
+          image: ghcr.io/helmetica-framework/chrysopoeia:v0.5.1
           livenessProbe:
             httpGet:
               path: /healthz
@@ -631,6 +632,7 @@ spec:
         serverName: chrysopoeia-controller-manager-metrics-service.syn-helmetica-framework.svc
   selector:
     matchLabels:
+      app.kubernetes.io/name: chrysopoeia
       control-plane: controller-manager
 ---
 apiVersion: admissionregistration.k8s.io/v1

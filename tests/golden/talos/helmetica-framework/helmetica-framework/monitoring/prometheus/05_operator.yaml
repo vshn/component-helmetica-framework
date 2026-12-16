@@ -189,7 +189,7 @@ spec:
           env:
             - name: GOGC
               value: '30'
-          image: quay.io/prometheus-operator/prometheus-operator:v0.95.2
+          image: quay.io/prometheus-operator/prometheus-operator:v0.96.0
           name: prometheus-operator
           ports:
             - containerPort: 8080
