@@ -3,7 +3,7 @@
 parameters:
   helmetica_framework:
     services:
-      redis:
+      vshnredis:
         registry: registry.kube-system.svc:5000/charts/redis
         versions:
           v0:
@@ -25,8 +25,8 @@ parameters:
           v26:
             semver: 26.x
             crdNames:
-              kind: MariaDBOperatorCRD
-              plural: mariadboperatorcrds
+              kind: InfraMariaDBOperatorCRD
+              plural: inframariadboperatorcrds
       mariadb-operator:
         registry: ghcr.io/mariadb-operator/charts/mariadb-operator
         manages:
@@ -35,8 +35,8 @@ parameters:
           v26:
             semver: 26.x
             crdNames:
-              kind: MariaDBOperator
-              plural: mariadboperators
+              kind: InfraMariaDBOperator
+              plural: inframariadboperators
       mariadb-cluster:
         registry: ghcr.io/mariadb-operator/charts/mariadb-cluster
         requires:
@@ -47,7 +47,7 @@ parameters:
             crdNames:
               kind: MariaDBCluster
               plural: mariadbclusters
-      mariadb:
+      vshnmariadb:
         registry: registry.kube-system.svc:5000/charts/mariadb
         requires:
           - mariadb
@@ -109,7 +109,7 @@ parameters:
     claims:
       mariadb-crds:
         apiVersion: v26.mariadb-crds.helmetica-bundles.io/bundle
-        kind: MariaDBOperatorCRD
+        kind: InfraMariaDBOperatorCRD
         spec:
           approval:
             strategy: Automatic
@@ -120,7 +120,7 @@ parameters:
           version: 26.6.0
       mariadb-operator:
         apiVersion: v26.mariadb-operator.helmetica-bundles.io/bundle
-        kind: MariaDBOperator
+        kind: InfraMariaDBOperator
         spec:
           approval:
             strategy: Automatic

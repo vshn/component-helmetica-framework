@@ -4,65 +4,6 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '1'
   labels:
-    name: mariadb
-  name: mariadb
-  namespace: syn-helmetica-framework
-spec:
-  exclusionList:
-    - ^.*\.sig$
-    - ^sha256-.+$
-  image: registry.kube-system.svc:5000/charts/mariadb
-  interval: 1h
-  provider: generic
----
-apiVersion: source.toolkit.fluxcd.io/v1
-kind: OCIRepository
-metadata:
-  annotations:
-    argocd.argoproj.io/sync-wave: '1'
-  labels:
-    name: mariadb-v0
-  name: mariadb-v0
-  namespace: syn-helmetica-framework
-spec:
-  interval: 1h
-  provider: generic
-  ref:
-    semver: 0.x
-  url: oci://registry.kube-system.svc:5000/charts/mariadb
----
-apiVersion: chrysopoeia.helmetica.io/v1
-kind: ClaimDefinition
-metadata:
-  annotations:
-    argocd.argoproj.io/sync-wave: '2'
-  labels:
-    name: v0.mariadb
-  name: v0.mariadb
-  namespace: syn-helmetica-framework
-spec:
-  crdNames:
-    kind: Mariadb
-    plural: mariadbs
-  reference:
-    apiVersion: source.toolkit.fluxcd.io/v1
-    kind: OCIRepository
-    name: mariadb-v0
-  requires:
-    - dependencyGroup:
-        name: mariadb
-  versionDiscovery:
-    reference:
-      apiVersion: image.toolkit.fluxcd.io/v1
-      kind: ImageRepository
-      name: mariadb
----
-apiVersion: image.toolkit.fluxcd.io/v1
-kind: ImageRepository
-metadata:
-  annotations:
-    argocd.argoproj.io/sync-wave: '1'
-  labels:
     name: mariadb-cluster
   name: mariadb-cluster
   namespace: syn-helmetica-framework
@@ -160,8 +101,8 @@ metadata:
   namespace: syn-helmetica-framework
 spec:
   crdNames:
-    kind: MariaDBOperatorCRD
-    plural: mariadboperatorcrds
+    kind: InfraMariaDBOperatorCRD
+    plural: inframariadboperatorcrds
   provides:
     - dependencyGroup:
         name: mariadb
@@ -219,8 +160,8 @@ metadata:
   namespace: syn-helmetica-framework
 spec:
   crdNames:
-    kind: MariaDBOperator
-    plural: mariadboperators
+    kind: InfraMariaDBOperator
+    plural: inframariadboperators
   manages:
     - dependencyGroup:
         name: mariadb
@@ -240,8 +181,67 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '1'
   labels:
-    name: redis
-  name: redis
+    name: vshnmariadb
+  name: vshnmariadb
+  namespace: syn-helmetica-framework
+spec:
+  exclusionList:
+    - ^.*\.sig$
+    - ^sha256-.+$
+  image: registry.kube-system.svc:5000/charts/mariadb
+  interval: 1h
+  provider: generic
+---
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  labels:
+    name: vshnmariadb-v0
+  name: vshnmariadb-v0
+  namespace: syn-helmetica-framework
+spec:
+  interval: 1h
+  provider: generic
+  ref:
+    semver: 0.x
+  url: oci://registry.kube-system.svc:5000/charts/mariadb
+---
+apiVersion: chrysopoeia.helmetica.io/v1
+kind: ClaimDefinition
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '2'
+  labels:
+    name: v0.vshnmariadb
+  name: v0.vshnmariadb
+  namespace: syn-helmetica-framework
+spec:
+  crdNames:
+    kind: Mariadb
+    plural: mariadbs
+  reference:
+    apiVersion: source.toolkit.fluxcd.io/v1
+    kind: OCIRepository
+    name: vshnmariadb-v0
+  requires:
+    - dependencyGroup:
+        name: mariadb
+  versionDiscovery:
+    reference:
+      apiVersion: image.toolkit.fluxcd.io/v1
+      kind: ImageRepository
+      name: vshnmariadb
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: '1'
+  labels:
+    name: vshnredis
+  name: vshnredis
   namespace: syn-helmetica-framework
 spec:
   exclusionList:
@@ -257,8 +257,8 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '1'
   labels:
-    name: redis-pre
-  name: redis-pre
+    name: vshnredis-pre
+  name: vshnredis-pre
   namespace: syn-helmetica-framework
 spec:
   interval: 1h
@@ -273,8 +273,8 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '1'
   labels:
-    name: redis-v0
-  name: redis-v0
+    name: vshnredis-v0
+  name: vshnredis-v0
   namespace: syn-helmetica-framework
 spec:
   interval: 1h
@@ -289,8 +289,8 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '2'
   labels:
-    name: pre.redis
-  name: pre.redis
+    name: pre.vshnredis
+  name: pre.vshnredis
   namespace: syn-helmetica-framework
 spec:
   crdNames:
@@ -299,12 +299,12 @@ spec:
   reference:
     apiVersion: source.toolkit.fluxcd.io/v1
     kind: OCIRepository
-    name: redis-pre
+    name: vshnredis-pre
   versionDiscovery:
     reference:
       apiVersion: image.toolkit.fluxcd.io/v1
       kind: ImageRepository
-      name: redis
+      name: vshnredis
 ---
 apiVersion: chrysopoeia.helmetica.io/v1
 kind: ClaimDefinition
@@ -312,8 +312,8 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-wave: '2'
   labels:
-    name: v0.redis
-  name: v0.redis
+    name: v0.vshnredis
+  name: v0.vshnredis
   namespace: syn-helmetica-framework
 spec:
   crdNames:
@@ -322,9 +322,9 @@ spec:
   reference:
     apiVersion: source.toolkit.fluxcd.io/v1
     kind: OCIRepository
-    name: redis-v0
+    name: vshnredis-v0
   versionDiscovery:
     reference:
       apiVersion: image.toolkit.fluxcd.io/v1
       kind: ImageRepository
-      name: redis
+      name: vshnredis
